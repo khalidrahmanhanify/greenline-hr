@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces/full.css';
+@import 'react-day-picker/style.css';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* leaf: the one brand colour, from the band of the profile page */
+  --color-leaf-50: #f2f8ed;
+  --color-leaf-100: #e3f0d9;
+  --color-leaf-200: #c6e0b4;
+  --color-leaf-300: #9bc97f;
+  --color-leaf-400: #63a53c;
+  --color-leaf-500: #418d22;
+  --color-leaf-600: #2e7918;
+  --color-leaf-700: #256614;
+  --color-leaf-800: #1c5010;
+  --color-leaf-900: #153d0c;
+
+  --color-sprout: #7cb518;
+  --color-rose: #e0516a;
+  --color-apricot: #ee8a3c;
+  --color-sun: #e9a51c;
+  --color-sky: #4f86e8;
+  --color-plum: #b0559f;
+  --color-teal: #1f9d92;
+  --color-link: #0b6fb8;
+
+  /* neutrals: warm, never pure grey */
+  --color-mist: #f5f5f2;
+  --color-fog: #eeeeea;
+  --color-line: #e5e4df;
+  --color-ink: #2b2a28;
+  --color-ink-2: #5d5a57;
+  --color-ink-3: #8b8884;
+
+  --shadow-card: 0 1px 2px rgb(60 52 44 / 0.04), 0 3px 10px rgb(60 52 44 / 0.035);
+  --shadow-lift: 0 2px 4px rgb(60 52 44 / 0.05), 0 12px 28px rgb(60 52 44 / 0.1);
+  --shadow-pop: 0 4px 10px rgb(40 34 28 / 0.08), 0 24px 60px rgb(40 34 28 / 0.2);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  --animate-pop-in: pop-in 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss03';
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-leaf-200); }
+  * { scrollbar-width: thin; scrollbar-color: #d5d4cf transparent; }
+}
+
+@layer components {
+  /* The serif that carries names, titles and the big numbers. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 40, 'WONK' 0;
+    font-optical-sizing: auto;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .skeleton {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ecebe7 25%, #f6f5f2 37%, #ecebe7 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .field {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cfcdc7;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea.field { height: auto; padding: 10px 12px; resize: vertical; }
+  .field:hover { border-color: #a9a69f; }
+  .field:focus, .field[data-state='open'] {
+    outline: none;
+    border-color: var(--color-leaf-500);
+    box-shadow: 0 0 0 3px rgb(65 141 34 / 0.18);
+  }
+  .field:disabled, .field[data-disabled] { background: var(--color-mist); color: var(--color-ink-3); }
+
+  /* floating surfaces of Radix: menus, selects, popovers */
+  .popover {
+    z-index: 60;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lift);
+    animation: var(--animate-pop-in);
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+  .menu-item[data-highlighted], .menu-item[data-selected='true'] { background: var(--color-leaf-50); color: var(--color-leaf-700); }
+  .menu-item[data-disabled] { opacity: 0.45; cursor: not-allowed; }
+
+  /* data tables */
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--color-ink-2);
+    background: var(--color-mist);
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+  .table th:first-child { border-radius: 10px 0 0 10px; }
+  .table th:last-child { border-radius: 0 10px 10px 0; }
+  .table td { padding: 12px 14px; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table .right { text-align: right; }
+}
+
+/* React Day Picker in the colours of the app */
+.rdp-root {
+  --rdp-accent-color: var(--color-leaf-600);
+  --rdp-accent-background-color: var(--color-leaf-100);
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  --rdp-day_button-border-radius: 10px;
+  --rdp-selected-border: 2px solid var(--color-leaf-600);
+  --rdp-today-color: var(--color-leaf-600);
+  --rdp-range_start-date-background-color: var(--color-leaf-600);
+  --rdp-range_end-date-background-color: var(--color-leaf-600);
+  --rdp-range_middle-background-color: var(--color-leaf-100);
+  --rdp-range_middle-color: var(--color-leaf-800);
+  --rdp-nav_button-height: 32px;
+  --rdp-nav_button-width: 32px;
+  --rdp-nav-height: 40px;
+  font-size: 13.5px;
+}
+.rdp-root .rdp-month_caption { font-family: var(--font-display); font-weight: 650; font-size: 16px; color: var(--color-leaf-700); }
+.rdp-root .rdp-weekday { color: var(--color-ink-3); font-weight: 500; }
+.rdp-root .rdp-day_button:hover:not([disabled]) { background: var(--color-leaf-50); }
+.rdp-root .rdp-selected .rdp-day_button { background: var(--color-leaf-600); color: #fff; border: 0; }
+.rdp-root .rdp-range_middle .rdp-day_button { background: transparent; color: var(--color-leaf-800); }
+.rdp-root .rdp-chevron { fill: var(--color-leaf-600); }
+.rdp-root .rdp-disabled { opacity: 0.3; }
+
+/* cmdk: the headings of the search results */
+[cmdk-group-heading] { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; color: var(--color-ink-3); }
+
+/* Recharts: no focus rectangles around the SVG */
+.recharts-wrapper *:focus { outline: none; }
+.recharts-surface { overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .popover { animation: none; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; margin: 0; box-shadow: none !important; }
+  .no-print { display: none !important; }
+}

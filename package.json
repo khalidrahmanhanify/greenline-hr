@@ -1,0 +1,15 @@
+{
+  "name": "greenline-hr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HR & Payroll on Oracle: attendance, leave and monthly salary sheets.",
+  "scripts": {
+    "setup": "node server/scripts/init-env.mjs && npm install --prefix server && npm install --prefix web && npm run build --prefix web",
+    "db": "cd db && sqlplus -L -S \"/ as sysdba\" @install.sql",
+    "build": "npm run build --prefix web",
+    "start": "npm start --prefix server",
+    "dev:api": "npm run dev --prefix server",
+    "dev:web": "npm run dev --prefix web",
+    "test": "npm test --prefix server"
+  }
+}

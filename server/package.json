@@ -1,0 +1,16 @@
+{
+  "name": "greenline-hr-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API of Greenline HR. Every request runs in Oracle as the person who is signed in.",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "dev": "node --watch --env-file=.env src/index.js",
+    "test": "node --env-file=.env --test test/database.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "oracledb": "^6.7.0"
+  }
+}

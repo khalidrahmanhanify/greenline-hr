@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+*.log
+
+# Local settings. "npm run setup" creates this file from server/.env.example.
+server/.env
+
+# Kept on this computer only
+presentation/
+.claude/
