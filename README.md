@@ -32,8 +32,7 @@ Mariam, from HR, opens the same page and the salary column is there.*
 
 ## See it work
 
-Three short recordings of the running app. They play by themselves and repeat;
-the button in the corner of each pauses it.
+Three short recordings of the running app. They play by themselves and repeat.
 
 ### 1. An employee: no salaries anywhere
 
