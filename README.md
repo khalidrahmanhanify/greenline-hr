@@ -8,13 +8,14 @@ through views and roles. The screens never decide who may see a salary: every
 request reaches Oracle as the person who is signed in, and Oracle answers or
 refuses.
 
-![A tour of the app: first signed in as an employee, then as HR](docs/media/app-tour.gif)
+![The People page signed in as an employee, without salaries, then signed in as HR, with a salary column](docs/media/same-page-two-logins.gif)
 
-The same tour as a video, at full speed and full size:
-[docs/media/app-tour.mp4](docs/media/app-tour.mp4) (1 min 21 s).
+*The same page for two logins. Sara, an employee, gets the list without salaries.
+Mariam, from HR, opens the same page and the salary column is there.*
 
 ## Contents
 
+- [See it work](#see-it-work)
 - [What it does](#what-it-does)
 - [How it works](#how-it-works)
 - [What you need](#what-you-need)
@@ -28,6 +29,35 @@ The same tour as a video, at full speed and full size:
 - [When something goes wrong](#when-something-goes-wrong)
 - [Remove it](#remove-it)
 - [Project layout](#project-layout)
+
+## See it work
+
+Three short recordings of the running app. They play by themselves and repeat;
+the button in the corner of each pauses it.
+
+### 1. An employee: no salaries anywhere
+
+Sara signs in and opens a colleague: the compensation is locked. Then she asks
+Oracle itself what her login may do, and six of the eight statements are refused.
+
+![Signed in as an employee: a colleague's compensation is locked, and Oracle refuses six of eight statements](docs/media/tour-1-as-an-employee.gif)
+
+### 2. HR: the same pages, now with pay
+
+Mariam signs in on the same profile and the salary is there. The People list has
+a salary column, and Pay Info shows the payslips.
+
+![Signed in as HR: the same profile shows the salary, People has a salary column, Pay Info shows the payslips](docs/media/tour-2-as-hr-people-and-pay.gif)
+
+### 3. Attendance, time off, payroll and reports
+
+Attendance by day and by month, leave balances, the salary sheet of a finalized
+month, and the reports.
+
+![Attendance by day and by month, Time Off, the Payroll salary sheet and Reports](docs/media/tour-3-attendance-leave-payroll-reports.gif)
+
+The whole tour as one video file, to download:
+[app-tour.mp4](docs/media/app-tour.mp4?raw=true) (1 min 19 s, 3 MB).
 
 ## What it does
 
@@ -453,5 +483,5 @@ server/    Node + Express + node-oracledb: one file of routes, one of Oracle acc
            and the database tests
 web/       React + TypeScript + Tailwind; Motion for animation, Recharts for charts,
            Radix UI for menus, selects and dialogs, React Day Picker for calendars
-docs/      The screenshots and the recording used on this page
+docs/      The screenshots and the recordings used on this page
 ```
