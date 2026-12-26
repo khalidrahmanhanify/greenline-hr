@@ -32,35 +32,25 @@ Mariam, from HR, opens the same page and the salary column is there.*
 
 ## See it work
 
-The whole tour as one video (1 min 19 s): first as an employee, then as HR.
+One story across three logins, in 2 minutes 14 seconds. Press play:
 
-https://github.com/user-attachments/assets/0c9065c4-0adf-4b6d-be97-38467258e4e6
+https://github.com/user-attachments/assets/6d90b06c-958d-4d73-bff5-937d7898cd36
 
-The same tour in three short parts. These play by themselves and repeat.
+| At | What happens |
+|------|--------------|
+| 0:07 | **Sara, an employee**, clocks in and asks for two days off |
+| 0:30 | The list of people has no salary column for her, and a colleague's pay is locked |
+| 0:43 | She asks Oracle itself: six of eight statements are refused |
+| 0:55 | **Omar, her manager**, approves the request. He sees only his own team, and her two days turn blue |
+| 1:16 | **Mariam, from HR**, opens the same list: now it has a salary column |
+| 1:26 | Payroll: `PKG_PAYROLL.RUN_PAYROLL` calculates the month, a payslip is opened, the month is finalized |
+| 1:54 | Reports |
+| 1:58 | **Back to Sara**: her new payslip is there, and nobody else's |
 
-### 1. An employee: no salaries anywhere
-
-Sara signs in and opens a colleague: the compensation is locked. Then she asks
-Oracle itself what her login may do, and six of the eight statements are refused.
-
-![Signed in as an employee: a colleague's compensation is locked, and Oracle refuses six of eight statements](docs/media/tour-1-as-an-employee.gif)
-
-### 2. HR: the same pages, now with pay
-
-Mariam signs in on the same profile and the salary is there. The People list has
-a salary column, and Pay Info shows the payslips.
-
-![Signed in as HR: the same profile shows the salary, People has a salary column, Pay Info shows the payslips](docs/media/tour-2-as-hr-people-and-pay.gif)
-
-### 3. Attendance, time off, payroll and reports
-
-Attendance by day and by month, leave balances, the salary sheet of a finalized
-month, and the reports.
-
-![Attendance by day and by month, Time Off, the Payroll salary sheet and Reports](docs/media/tour-3-attendance-leave-payroll-reports.gif)
-
-The video file is also kept in the repository, to download:
-[app-tour.mp4](docs/media/app-tour.mp4?raw=true) (3 MB).
+The same video as a file, to download:
+[greenline-hr-film.mp4](docs/media/greenline-hr-film.mp4?raw=true) (1920 × 1200, 9 MB, no sound).
+Every person and number in it is sample data, and everything the recording
+changed in the database was put back afterwards.
 
 ## What it does
 
