@@ -91,8 +91,8 @@ flowchart LR
 
 ## What you need
 
-| | |
-|---|---|
+| You need | Details |
+|----------|---------|
 | **Oracle Database 23ai Free** | Running on the same computer, with the pluggable database `FREEPDB1` on port 1521 (the defaults of the installer). `sqlplus` must work in a terminal. |
 | **Node.js 20.6 or newer** | Built and tested with Node 24. |
 | **Git** | To get the code. |
