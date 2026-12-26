@@ -338,21 +338,12 @@ Everything that matters is in `db/`, in the order it is installed:
 
 ### Tables
 
-```mermaid
-erDiagram
-  DEPARTMENT ||--o{ POSITION : "has"
-  DEPARTMENT ||--o{ EMPLOYEE : "employs"
-  POSITION ||--o{ EMPLOYEE : "is held by"
-  EMPLOYEE ||--o{ EMPLOYEE : "manages"
-  EMPLOYEE ||--o{ ATTENDANCE : "one row a day"
-  EMPLOYEE ||--o{ LEAVE_REQUEST : "asks for"
-  EMPLOYEE ||--o{ ALLOWANCE : "receives"
-  EMPLOYEE ||--o{ DEDUCTION : "pays"
-  EMPLOYEE ||--o{ PAYROLL : "one row a month"
-```
+![Entity relationship diagram of schema HRPAY: 8 tables with their columns, keys and 11 foreign keys](docs/greenline-hr-erd.png)
 
-A department also points at the employee who leads it, and a leave request at
-the employee who decided it.
+Click the picture to open it at full size. It shows every column with its data
+type, the keys, and all 11 foreign keys. `basic_salary` and `bank_account` are
+the salary data that only HR can read. The three tables with a lock have no
+write grant: only their package changes them.
 
 ### The packages
 
