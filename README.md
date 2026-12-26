@@ -32,7 +32,11 @@ Mariam, from HR, opens the same page and the salary column is there.*
 
 ## See it work
 
-Three short recordings of the running app. They play by themselves and repeat.
+The whole tour as one video (1 min 19 s): first as an employee, then as HR.
+
+https://github.com/user-attachments/assets/0c9065c4-0adf-4b6d-be97-38467258e4e6
+
+The same tour in three short parts. These play by themselves and repeat.
 
 ### 1. An employee: no salaries anywhere
 
@@ -55,8 +59,8 @@ month, and the reports.
 
 ![Attendance by day and by month, Time Off, the Payroll salary sheet and Reports](docs/media/tour-3-attendance-leave-payroll-reports.gif)
 
-The whole tour as one video file, to download:
-[app-tour.mp4](docs/media/app-tour.mp4?raw=true) (1 min 19 s, 3 MB).
+The video file is also kept in the repository, to download:
+[app-tour.mp4](docs/media/app-tour.mp4?raw=true) (3 MB).
 
 ## What it does
 
